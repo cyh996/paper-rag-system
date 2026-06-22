@@ -24,6 +24,7 @@ The application is served through FastAPI and containerized with Docker. The ser
 - PyTorch
 - Docker
 - Kubernetes
+- GitHub Actions
 
 ## Architecture
 
@@ -134,7 +135,7 @@ Deployment and Service resources used for orchestration and operation.
 
 ## Evaluation
 
-To evaluate retrieval quality, 10 research-paper-based questions were manually created from the BERT, Transformer, and ResNet papers.
+10 manually created research-paper-based questions from the BERT, Transformer, and ResNet papers were used to evaluate retrieval and answer quality.
 
 Two RAG pipelines were compared:
 
@@ -142,8 +143,6 @@ Two RAG pipelines were compared:
 - Advanced RAG (Query Rewrite + Hybrid Search + Reranker)
 
 ### Evaluation Result
-
-10 manually created research-paper-based questions were used to compare retrieval and answer quality.
 
 | Pipeline | Score |
 |-----------|--------|
@@ -163,44 +162,56 @@ The advanced pipeline demonstrated more consistent retrieval quality through Que
 
 ### 1. Generate Vector Database
 
+```bash
 python -m data_pipeline.ingest
+```
 
 ### 2. Run FastAPI
 
+```bash
 uvicorn app.api:app --reload
+```
 
 ### 3. Open API Docs
 
-http://localhost:8000/docs
+- http://localhost:8000/docs
 
 ## API
 
 ### POST /ask
 
-Request
+### Request
 
+```json
 {
   "question": "What is BERT?"
 }
+```
 
-Response
+### Response
 
+```json
 {
   "query": "What is BERT?",
   "retrieval_query": "...",
   "context": "...",
   "sources": [...]
 }
+```
 
 ## Docker
 
 Build image:
 
+```bash
 docker build -t paper-rag-api .
+```
 
 Run container:
 
+```bash
 docker run -p 8000:8000 paper-rag-api
+```
 
 ## Kubernetes
 
@@ -218,7 +229,13 @@ The readiness probe prevents traffic from being routed to the application before
 
 Example:
 
+```bash
 kubectl apply -f k8s/
+```
+
+### CI
+
+GitHub Actions was used to automatically build and push Docker images to Docker Hub whenever changes were pushed to the main branch.
 
 ## Future Improvements
 
