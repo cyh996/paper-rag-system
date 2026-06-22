@@ -57,6 +57,49 @@ Qwen2.5 Generation
 FastAPI Response
 ```
 
+## Project Structure
+
+```text
+paper-rag-system/
+
+├── app/
+│   ├── api.py
+│   ├── llm.py
+│   ├── retriever.py
+│   └── rewriter.py
+│
+├── baseline/
+│   ├── llm.py
+│   ├── retriever.py
+│   └── main.py
+│
+├── data_pipeline/
+│   ├── loaders.py
+│   ├── chunk.py
+│   └── ingest.py
+│
+├── chroma_db/
+├── data/
+├── k8s/
+│   ├── namespace.yaml
+│   ├── deployment.yaml
+│   └── service.yaml
+│
+├── bm25_documents.json
+├── config.py
+├── Dockerfile
+└── README.md
+```
+
+### Components
+
+- `app/` : Advanced RAG pipeline implementation
+- `baseline/` : Baseline RAG pipeline used for evaluation
+- `data_pipeline/` : PDF loading, chunking, embedding, and indexing
+- `chroma_db/` : ChromaDB vector database
+- `data/` : Research paper PDFs
+- `k8s/` : Kubernetes deployment manifests
+
 ## Features
 
 ### Query Rewrite
@@ -115,6 +158,20 @@ The advanced pipeline demonstrated more consistent retrieval quality through Que
 - Hybrid Search increased document recall by combining vector search and BM25 retrieval.
 - Reranking improved document ordering and context relevance.
 - Some retrieval failures still occurred due to cross-document retrieval among multiple research papers.
+
+## Running the Project
+
+### 1. Generate Vector Database
+
+python -m data_pipeline.ingest
+
+### 2. Run FastAPI
+
+uvicorn app.api:app --reload
+
+### 3. Open API Docs
+
+http://localhost:8000/docs
 
 ## API
 
