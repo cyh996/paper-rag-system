@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paper-rag-api
+  namespace: paper-rag
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paper-rag-api
+  template:
+    metadata:
+      labels:
+        app: paper-rag-api
+    spec:
+      containers:
+        - name: paper-rag-api
+          image: cyh996/paper-rag-api:v3
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "4Gi"
+            limits:
+              cpu: "2"
+              memory: "8Gi"      
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 120
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6

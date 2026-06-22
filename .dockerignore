@@ -1,0 +1,16 @@
+.git
+.gitignore
+
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+
+.vscode/
+
+baseline/
+
+k8s/
+
+README.md

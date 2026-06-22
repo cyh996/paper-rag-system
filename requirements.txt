@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+torch
+transformers
+sentence-transformers
+chromadb
+rank-bm25
+pypdf
+accelerate
